@@ -1,0 +1,94 @@
+name: publish-duoyong
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本名，如 1.4.3"
+        required: true
+      versionCode:
+        description: "版本号（整数，严格递增）"
+        required: true
+      sha256:
+        description: "安装包 SHA-256（小写十六进制）"
+        required: true
+      url:
+        description: "安装包临时下载地址"
+        required: true
+  push:
+    branches: [main]
+    paths:
+      - "trigger/**"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve inputs
+        id: inp
+        run: |
+          set -e
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "ver=${{ github.event.inputs.version }}" >> "$GITHUB_OUTPUT"
+            echo "code=${{ github.event.inputs.versionCode }}" >> "$GITHUB_OUTPUT"
+            echo "sha=${{ github.event.inputs.sha256 }}" >> "$GITHUB_OUTPUT"
+            echo "src=${{ github.event.inputs.url }}" >> "$GITHUB_OUTPUT"
+          else
+            VER=$(sed -n '1p' trigger/publish.txt | tr -d '\r\n ')
+            CODE=$(sed -n '2p' trigger/publish.txt | tr -d '\r\n ')
+            SHA=$(sed -n '3p' trigger/publish.txt | tr -d '\r\n ')
+            SRC=$(sed -n '4p' trigger/publish.txt | tr -d '\r\n ')
+            echo "ver=$VER" >> "$GITHUB_OUTPUT"
+            echo "code=$CODE" >> "$GITHUB_OUTPUT"
+            echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+            echo "src=$SRC" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download and verify APK
+        run: |
+          set -e
+          VER="${{ steps.inp.outputs.ver }}"
+          SHA="${{ steps.inp.outputs.sha }}"
+          SRC="${{ steps.inp.outputs.src }}"
+          curl -fL --retry 3 --retry-delay 2 -o "DuoyongGateway_${VER}.apk" "$SRC"
+          echo "${SHA}  DuoyongGateway_${VER}.apk" | sha256sum -c -
+          ls -la "DuoyongGateway_${VER}.apk"
+
+      - name: Create release and upload APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          VER="${{ steps.inp.outputs.ver }}"
+          NOTES="release-notes/${VER}.md"
+          if [ ! -f "$NOTES" ]; then echo "多用网关 ${VER}" > "$NOTES"; fi
+          if ! gh release view "v${VER}" >/dev/null 2>&1; then
+            gh release create "v${VER}" --title "多用网关 ${VER}" --notes-file "$NOTES"
+          fi
+          gh release upload "v${VER}" "DuoyongGateway_${VER}.apk" --clobber
+
+      - name: Publish base64 mirror and update.json
+        run: |
+          set -e
+          VER="${{ steps.inp.outputs.ver }}"
+          CODE="${{ steps.inp.outputs.code }}"
+          SHA="${{ steps.inp.outputs.sha }}"
+          SRC="${{ steps.inp.outputs.src }}"
+          SIZE=$(stat -c%s "DuoyongGateway_${VER}.apk")
+          mkdir -p apk
+          base64 -w0 "DuoyongGateway_${VER}.apk" > "apk/DuoyongGateway_${VER}.apk.b64"
+          python3 scripts/make_update.py "$VER" "$CODE" "$SHA" "$SIZE" "$SRC" "release-notes/${VER}.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "apk/DuoyongGateway_${VER}.apk.b64" update.json release-notes
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "release: DuoyongGateway ${VER} (vc${CODE})"
+            git push
+          fi
