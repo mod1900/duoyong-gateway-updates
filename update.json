@@ -1,17 +1,17 @@
 {
-  "versionCode": 16,
-  "versionName": "1.4.3",
-  "apkUrl": "https://aka.doubaocdn.com/s/kx7rzHkM11",
+  "versionCode": 17,
+  "versionName": "1.4.4",
+  "apkUrl": "https://aka.doubaocdn.com/s/zO2AAEKVYM",
   "apkUrls": [
-    "https://aka.doubaocdn.com/s/kx7rzHkM11",
-    "https://cdn.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.3.apk.b64",
-    "https://fastly.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.3.apk.b64",
-    "https://gcore.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.3.apk.b64",
-    "https://raw.githubusercontent.com/mod1900/duoyong-gateway-updates/main/apk/DuoyongGateway_1.4.3.apk.b64",
-    "https://github.com/mod1900/duoyong-gateway-updates/releases/download/v1.4.3/DuoyongGateway_1.4.3.apk"
+    "https://aka.doubaocdn.com/s/zO2AAEKVYM",
+    "https://cdn.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.4.apk.b64",
+    "https://fastly.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.4.apk.b64",
+    "https://gcore.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.4.apk.b64",
+    "https://raw.githubusercontent.com/mod1900/duoyong-gateway-updates/main/apk/DuoyongGateway_1.4.4.apk.b64",
+    "https://github.com/mod1900/duoyong-gateway-updates/releases/download/v1.4.4/DuoyongGateway_1.4.4.apk"
   ],
-  "sha256": "a95cac4a13b3a67a9f34adbfc0df51748d48192fc144ae02482e45f34ecea121",
+  "sha256": "5e37d180e2c9ea3b88a9c5723cd7eaafae80f1f9cc6162d6cb3becd671977ce2",
   "sizeBytes": 1853487,
   "forceUpdate": false,
-  "notes": "多用网关 v1.4.3 发布\n\n• 新增「应用内更新」：设置页 → 应用更新 → 检查更新，发现新版本后可直接下载并安装，无需手动传安装包\n• 启动时自动静默检查一次更新，有新版本会提示（可在「设置 → 应用更新」里随时手动检查）\n• 下载支持多条线路（GitHub Releases、jsDelivr 镜像、base64 镜像、加速代理），任一线路成功即可\n• 下载完成后会校验文件大小、SHA-256、包名、版本号和签名，校验不通过自动换下一条线路\n• 首次安装更新时系统会要求允许「安装未知应用」，按提示允许后返回再点一次「安装更新」即可"
+  "notes": "多用网关 v1.4.4 发布\n\n• 修复「已经是最新版本，还能看到下载更新 / 安装更新按钮」：检查更新结果为已是最新时，会彻底收起下载、进度条和安装入口，只显示「已是最新版本 v1.4.4」\n• 修复点「安装更新」弹出英文错误（Need to declare android.permission.REQUEST_INSTALL_PACKAGES）：补齐安装权限声明，首次安装会正常跳到系统「允许安装未知应用」页面，授权后返回再点一次即可\n• 更新逻辑加固：本机版本不低于清单版本时，下载和安装都会被拒绝并提示「当前已是最新版本，无需下载 / 无需再安装」\n• 调起安装前会再次校验安装包的包名、版本号与签名，校验不过直接拒绝"
 }
