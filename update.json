@@ -1,17 +1,17 @@
 {
-  "versionCode": 18,
-  "versionName": "1.4.5",
-  "apkUrl": "https://aka.doubaocdn.com/s/fjyNjTZoZ6",
+  "versionCode": 19,
+  "versionName": "1.4.6",
+  "apkUrl": "https://aka.doubaocdn.com/s/r4Nzc9DLdg",
   "apkUrls": [
-    "https://aka.doubaocdn.com/s/fjyNjTZoZ6",
-    "https://cdn.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.5.apk.b64",
-    "https://fastly.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.5.apk.b64",
-    "https://gcore.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.5.apk.b64",
-    "https://raw.githubusercontent.com/mod1900/duoyong-gateway-updates/main/apk/DuoyongGateway_1.4.5.apk.b64",
-    "https://github.com/mod1900/duoyong-gateway-updates/releases/download/v1.4.5/DuoyongGateway_1.4.5.apk"
+    "https://aka.doubaocdn.com/s/r4Nzc9DLdg",
+    "https://cdn.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.6.apk.b64",
+    "https://fastly.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.6.apk.b64",
+    "https://gcore.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.6.apk.b64",
+    "https://raw.githubusercontent.com/mod1900/duoyong-gateway-updates/main/apk/DuoyongGateway_1.4.6.apk.b64",
+    "https://github.com/mod1900/duoyong-gateway-updates/releases/download/v1.4.6/DuoyongGateway_1.4.6.apk"
   ],
-  "sha256": "6785859c5d14e99508926cfdc0ecd673bd684c19e5231b00985427fa8b89bc2c",
-  "sizeBytes": 1853487,
+  "sha256": "9cbc092c0038eeb743d837a7e9cfedd7e59fcfab2307b2b84bd2e1ceda333394",
+  "sizeBytes": 1861679,
   "forceUpdate": false,
-  "notes": "多用网关 v1.4.5 发布\n\n• 修复「局域网」一栏同时显示两个 http 地址的问题：其中 10.x 开头的是手机蜂窝数据网卡的地址，局域网里的其他设备根本连不上。现在只显示真正可从局域网访问的地址（Wi-Fi / 以太网 / 热点共享），蜂窝数据、VPN、Wi-Fi Direct 等网卡已全部过滤\n• 局域网地址有多条时每条单独一行显示，不再挤在同一行被截断\n• 保留 v1.4.4 的应用内更新修复（已是最新版本时不再出现下载/安装按钮，安装权限已补齐）"
+  "notes": "多用网关 v1.4.6 发布\n\n• 修复「局域网」一栏消失：网关没启动时也会显示局域网地址，并提示「启动网关后可用 / 还没开启局域网访问」\n• 网关页新增「允许局域网访问」开关，不用再进设置页\n• 新增「网关密钥」：把账号池的积分变成 Key 分享给别人\n  - 新建密钥时可设每日 / 每周 / 每月 tokens 上限、限定可用模型（留空 = 全部）\n  - 每把密钥显示已用 token，可启用 / 停用、轮换 Key、重置用量、删除\n  - 「分享」可一键复制「接口地址 + API Key + 模型列表」文案；地址可改成外网 / 组网地址（同一 Wi-Fi 或手机热点直接用；跨局域网可配 Tailscale 等组网工具或端口映射）\n• 带模型白名单的密钥，在 /v1/models 里只看到自己能用的模型\n• 局域网共享开启后，局域网设备必须带网关密钥（或全局 API Key）才能调用，本机不受影响\n• 签到、反代等原有功能不变"
 }
