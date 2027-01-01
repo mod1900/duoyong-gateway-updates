@@ -1,17 +1,17 @@
 {
-  "versionCode": 17,
-  "versionName": "1.4.4",
-  "apkUrl": "https://aka.doubaocdn.com/s/zO2AAEKVYM",
+  "versionCode": 18,
+  "versionName": "1.4.5",
+  "apkUrl": "https://aka.doubaocdn.com/s/fjyNjTZoZ6",
   "apkUrls": [
-    "https://aka.doubaocdn.com/s/zO2AAEKVYM",
-    "https://cdn.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.4.apk.b64",
-    "https://fastly.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.4.apk.b64",
-    "https://gcore.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.4.apk.b64",
-    "https://raw.githubusercontent.com/mod1900/duoyong-gateway-updates/main/apk/DuoyongGateway_1.4.4.apk.b64",
-    "https://github.com/mod1900/duoyong-gateway-updates/releases/download/v1.4.4/DuoyongGateway_1.4.4.apk"
+    "https://aka.doubaocdn.com/s/fjyNjTZoZ6",
+    "https://cdn.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.5.apk.b64",
+    "https://fastly.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.5.apk.b64",
+    "https://gcore.jsdelivr.net/gh/mod1900/duoyong-gateway-updates@main/apk/DuoyongGateway_1.4.5.apk.b64",
+    "https://raw.githubusercontent.com/mod1900/duoyong-gateway-updates/main/apk/DuoyongGateway_1.4.5.apk.b64",
+    "https://github.com/mod1900/duoyong-gateway-updates/releases/download/v1.4.5/DuoyongGateway_1.4.5.apk"
   ],
-  "sha256": "5e37d180e2c9ea3b88a9c5723cd7eaafae80f1f9cc6162d6cb3becd671977ce2",
+  "sha256": "6785859c5d14e99508926cfdc0ecd673bd684c19e5231b00985427fa8b89bc2c",
   "sizeBytes": 1853487,
   "forceUpdate": false,
-  "notes": "多用网关 v1.4.4 发布\n\n• 修复「已经是最新版本，还能看到下载更新 / 安装更新按钮」：检查更新结果为已是最新时，会彻底收起下载、进度条和安装入口，只显示「已是最新版本 v1.4.4」\n• 修复点「安装更新」弹出英文错误（Need to declare android.permission.REQUEST_INSTALL_PACKAGES）：补齐安装权限声明，首次安装会正常跳到系统「允许安装未知应用」页面，授权后返回再点一次即可\n• 更新逻辑加固：本机版本不低于清单版本时，下载和安装都会被拒绝并提示「当前已是最新版本，无需下载 / 无需再安装」\n• 调起安装前会再次校验安装包的包名、版本号与签名，校验不过直接拒绝"
+  "notes": "多用网关 v1.4.5 发布\n\n• 修复「局域网」一栏同时显示两个 http 地址的问题：其中 10.x 开头的是手机蜂窝数据网卡的地址，局域网里的其他设备根本连不上。现在只显示真正可从局域网访问的地址（Wi-Fi / 以太网 / 热点共享），蜂窝数据、VPN、Wi-Fi Direct 等网卡已全部过滤\n• 局域网地址有多条时每条单独一行显示，不再挤在同一行被截断\n• 保留 v1.4.4 的应用内更新修复（已是最新版本时不再出现下载/安装按钮，安装权限已补齐）"
 }
